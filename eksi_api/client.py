@@ -10,12 +10,16 @@ from __future__ import annotations
 import os
 import re
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterator, Optional
 
 import requests
 from bs4 import BeautifulSoup
+
+from .exceptions import EksiError, LoginRequiredError, NotFoundError, RateLimitedError
+
+RETRY_STATUSES = frozenset({429, 502, 503, 504})
 
 
 def _load_env() -> None:
@@ -49,7 +53,7 @@ class Topic:
     slug: str
     title: str
     entry_count: int = 0
-    topic_id: Optional[int] = None
+    topic_id: int | None = None
 
 
 @dataclass
@@ -112,16 +116,26 @@ class EksiSozlukClient:
     Login is only required for voting and autocomplete suggestions.
     """
 
-    def __init__(self, request_delay: float = 0.0, timeout: int = 20) -> None:
+    def __init__(
+        self,
+        request_delay: float = 0.0,
+        timeout: int = 20,
+        max_retries: int = 3,
+        backoff_factor: float = 1.0,
+    ) -> None:
         """
         Args:
             request_delay: Optional minimum delay (seconds) between HTTP requests.
             timeout: Default HTTP request timeout in seconds.
+            max_retries: Retries on network errors and HTTP 429/502/503/504.
+            backoff_factor: Base seconds for exponential backoff (1s, 2s, 4s...).
         """
         self.session = requests.Session()
         self.session.headers.update(HEADERS)
         self.request_delay = max(0.0, request_delay)
         self.timeout = timeout
+        self.max_retries = max(0, max_retries)
+        self.backoff_factor = max(0.0, backoff_factor)
         self._last_request_at = 0.0
         self._logged_in = False
 
@@ -137,12 +151,49 @@ class EksiSozlukClient:
             time.sleep(self.request_delay - elapsed)
         self._last_request_at = time.monotonic()
 
+    @staticmethod
+    def _parse_retry_after(value: str | None) -> float | None:
+        try:
+            return float(value) if value is not None else None
+        except ValueError:
+            return None
+
+    def _backoff(self, attempt: int, retry_after: float | None) -> None:
+        delay = retry_after if retry_after is not None else self.backoff_factor * (2**attempt)
+        time.sleep(min(delay, 60.0))
+
+    def _raise_for_status(self, resp: requests.Response) -> None:
+        status = resp.status_code
+        if status < 400:
+            return
+        if status == 404:
+            raise NotFoundError(f"404 Not Found: {resp.url}")
+        if status == 429:
+            raise RateLimitedError(
+                f"429 Too Many Requests: {resp.url}",
+                self._parse_retry_after(resp.headers.get("Retry-After")),
+            )
+        raise EksiError(f"HTTP {status}: {resp.url}")
+
     def _get(self, url: str, **kwargs) -> requests.Response:
-        self._throttle()
         kwargs.setdefault("timeout", self.timeout)
-        resp = self.session.get(url, **kwargs)
-        resp.raise_for_status()
-        return resp
+        attempt = 0
+        while True:
+            self._throttle()
+            try:
+                resp = self.session.get(url, **kwargs)
+            except requests.RequestException as exc:
+                if attempt >= self.max_retries:
+                    raise EksiError(f"Request failed: {exc}") from exc
+                self._backoff(attempt, None)
+                attempt += 1
+                continue
+            if resp.status_code in RETRY_STATUSES and attempt < self.max_retries:
+                self._backoff(attempt, self._parse_retry_after(resp.headers.get("Retry-After")))
+                attempt += 1
+                continue
+            self._raise_for_status(resp)
+            return resp
 
     def _post(self, url: str, **kwargs) -> requests.Response:
         self._throttle()
@@ -163,8 +214,8 @@ class EksiSozlukClient:
 
     def login(
         self,
-        username: Optional[str] = None,
-        password: Optional[str] = None,
+        username: str | None = None,
+        password: str | None = None,
         return_url: str = "/",
     ) -> bool:
         """
@@ -192,7 +243,7 @@ class EksiSozlukClient:
             headers={"Content-Type": "application/x-www-form-urlencoded"},
             allow_redirects=True,
         )
-        resp.raise_for_status()
+        self._raise_for_status(resp)
 
         soup = BeautifulSoup(resp.text, "html.parser")
         rank_meta = soup.find("meta", {"name": "user-rank"})
@@ -285,8 +336,8 @@ class EksiSozlukClient:
         topic_slug: str,
         page: int = 1,
         sort: str = "",
-        day: Optional[str] = None,
-        nick: Optional[str] = None,
+        day: str | None = None,
+        nick: str | None = None,
     ) -> dict:
         """
         Fetch entries for a topic.
@@ -316,8 +367,8 @@ class EksiSozlukClient:
         self,
         topic_slug: str,
         sort: str = "",
-        day: Optional[str] = None,
-        max_pages: Optional[int] = None,
+        day: str | None = None,
+        max_pages: int | None = None,
         delay: float = 1.0,
     ) -> Iterator[Entry]:
         """
@@ -342,7 +393,7 @@ class EksiSozlukClient:
             if delay > 0:
                 time.sleep(delay)
 
-    def get_entry(self, entry_id: int) -> Optional[Entry]:
+    def get_entry(self, entry_id: int) -> Entry | None:
         """Fetch a single entry by numeric ID."""
         resp = self._get(f"{BASE_URL}/entry/{entry_id}")
         result = self._parse_topic_page(resp.text)
@@ -447,7 +498,7 @@ class EksiSozlukClient:
     def vote_entry(self, entry_id: int, rate: int) -> bool:
         """Vote on an entry (rate: 1 for up, -1 for down; requires login)."""
         if not self._logged_in:
-            raise PermissionError("Login required for voting")
+            raise LoginRequiredError("Login required for voting")
         resp = self._post(
             f"{BASE_URL}/entry/vote",
             json={"id": entry_id, "rate": rate},
@@ -459,7 +510,7 @@ class EksiSozlukClient:
     def remove_vote_entry(self, entry_id: int) -> bool:
         """Remove a vote from an entry (requires login)."""
         if not self._logged_in:
-            raise PermissionError("Login required for voting")
+            raise LoginRequiredError("Login required for voting")
         resp = self._post(
             f"{BASE_URL}/entry/removevote",
             json={"id": entry_id},

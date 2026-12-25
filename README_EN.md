@@ -220,6 +220,47 @@ if client.login():
 
 ---
 
+## Roadmap
+
+### Done — v0.2: Robustness & Quality
+- [x] Custom exceptions (`EksiError`, `NotFoundError`, `RateLimitedError`, `LoginRequiredError`)
+- [x] Automatic retries with exponential backoff (`429`/`502`/`503`/`504`, `Retry-After` support)
+- [x] Offline HTML-fixture-based `pytest` parser and HTTP tests
+- [x] GitHub Actions CI (`ruff` + `pytest`, Python 3.10–3.13)
+- [x] Typing support via `py.typed`
+
+### Next
+- [ ] Publish to PyPI (`pip install eksi-api`)
+- [ ] Verify authenticated endpoints (`login`, voting, autocomplete) against a real account
+- [ ] Dedicated data model for DEBE results (currently reuses `Topic` to carry an entry URL)
+- [ ] Scheduled "canary" test that alerts when the site's HTML structure changes
+
+### Considered on demand
+Useful but not essential; they will be added as need and demand appear:
+- CLI and async client (`httpx`)
+- Disk cache, proxy support, built-in rate limiter
+- Markdown/HTML output preserving `(bkz: ...)` and links
+- Authenticated read-only features (favorites, notifications, inbox)
+- Documentation site
+
+### Out of Scope (Not Planned)
+- Bulk dataset extraction, site mirroring, or building AI training data
+- Attempts to bypass Cloudflare / bot protection
+- Entry-posting or auto-voting bots (spam / manipulation risk)
+
+> Have an idea? Open a topic in [Issues](https://github.com/c4kar/eksi-api/issues).
+
+---
+
+## Contributing
+
+1. Fork the repo and create a branch: `git checkout -b feature/my-feature`
+2. Make your changes; for parser changes, add a test using an offline HTML fixture
+3. Run `uv run ruff check .` and `uv run pytest`, then open a Pull Request
+4. **Do not include real entry / user data in tests or examples**
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE). See the [Disclaimer & Legal Notice](#disclaimer--legal-notice) above regarding third-party content and trademarks.

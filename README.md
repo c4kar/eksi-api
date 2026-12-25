@@ -220,6 +220,47 @@ if client.login():
 
 ---
 
+## Yol Haritası (Roadmap)
+
+### Tamamlandı — v0.2: Sağlamlık ve Kalite
+- [x] Özel hata sınıfları (`EksiError`, `NotFoundError`, `RateLimitedError`, `LoginRequiredError`)
+- [x] Otomatik yeniden deneme ve üstel geri çekilme (`429`/`502`/`503`/`504`, `Retry-After` desteği)
+- [x] Çevrimdışı HTML fixture'ları ile `pytest` ayrıştırıcı ve HTTP testleri
+- [x] GitHub Actions CI (`ruff` + `pytest`, Python 3.10–3.13)
+- [x] `py.typed` ile tip desteği
+
+### Sıradaki
+- [ ] PyPI'da yayın (`pip install eksi-api`)
+- [ ] Oturum gerektiren uç noktaların (`login`, oy verme, otomatik tamamlama) gerçek hesapla doğrulanması
+- [ ] DEBE sonuçları için ayrı bir veri modeli (şu an `Topic` içinde entry URL'si taşıyor)
+- [ ] Sitenin HTML yapısı değiştiğinde uyaran zamanlanmış "canary" testi
+
+### Talep olursa değerlendirilecek
+Bunlar faydalı olabilir ama proje için zorunlu değil; ihtiyaç ve talep oldukça eklenecek:
+- Komut satırı arayüzü (CLI) ve asenkron istemci (`httpx`)
+- Disk önbelleği, proxy ve yerleşik hız sınırlayıcı
+- `(bkz: ...)` ve bağlantıları koruyan Markdown/HTML çıktısı
+- Oturumlu salt okunur özellikler (favoriler, bildirimler, mesaj kutusu)
+- Dokümantasyon sitesi
+
+### Kapsam Dışı (Planlanmıyor)
+- Toplu veri seti çıkarma, site aynalama (mirror) veya yapay zekâ eğitim verisi oluşturma
+- Cloudflare / bot korumasını aşma girişimleri
+- Entry yazma veya otomatik oy verme botları (spam / manipülasyon riski)
+
+> Önerileriniz için [Issues](https://github.com/c4kar/eksi-api/issues) bölümünde yeni bir konu açabilirsiniz.
+
+---
+
+## Katkıda Bulunma
+
+1. Depoyu fork'layın ve yeni bir dal açın: `git checkout -b ozellik/yeni-ozellik`
+2. Değişikliklerinizi yapın; ayrıştırıcı değişikliklerinde çevrimdışı HTML fixture'ı ile test ekleyin
+3. `uv run ruff check .` ve `uv run pytest` çalıştırın, ardından Pull Request açın
+4. **Gerçek entry / kullanıcı verisini testlere veya örneklere eklemeyin**
+
+---
+
 ## Lisans
 
 Bu projenin kaynak kodu [MIT Lisansı](LICENSE) altında yayınlanmıştır. Üçüncü taraf içerik ve markalar için yukarıdaki [Sorumluluk Reddi ve Yasal Uyarı](#sorumluluk-reddi-ve-yasal-uyarı) bölümüne bakın.

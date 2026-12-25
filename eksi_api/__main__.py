@@ -26,9 +26,15 @@ def main() -> None:
     print("TOPIC ENTRIES: istanbul--32102 (page 1)")
     print("=" * 60)
     topic = client.get_topic_entries("istanbul--32102", page=1)
-    print(f"{topic['topic_title']} (id={topic['topic_id']}) | Page {topic['current_page']}/{topic['total_pages']}")
+    print(
+        f"{topic['topic_title']} (id={topic['topic_id']}) "
+        f"| Page {topic['current_page']}/{topic['total_pages']}"
+    )
     for e in topic["entries"][:3]:
-        print(f"  #{e.entry_id} @{e.author} ({e.date}) | fav:{e.favorite_count} like:{e.like_count}")
+        print(
+            f"  #{e.entry_id} @{e.author} ({e.date}) "
+            f"| fav:{e.favorite_count} like:{e.like_count}"
+        )
         print(f"    {e.content[:100]}...")
 
     print("\n" + "=" * 60)
