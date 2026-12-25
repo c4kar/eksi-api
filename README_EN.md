@@ -1,10 +1,18 @@
-# eksi-api
+<p align="center">
+  <img src="assets/logo.svg" alt="eksi-api logo" width="120" height="120" />
+</p>
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Unofficial](https://img.shields.io/badge/status-unofficial-orange.svg)](#disclaimer--legal-notice)
+<h1 align="center">eksi-api</h1>
 
-[Türkçe](README.md) | **English**
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
+  <a href="#disclaimer--legal-notice"><img src="https://img.shields.io/badge/status-unofficial-orange.svg" alt="Unofficial" /></a>
+</p>
+
+<p align="center">
+  <a href="README.md">Türkçe</a> · <strong>English</strong>
+</p>
 
 ---
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="eksi-api logo">
+  <!--
+    OKLCH color palette (converted to exact sRGB hex for universal SVG viewer compatibility):
+      bg_top:   oklch(0.20 0.018 22) -> #1E1312
+      bg_bot:   oklch(0.13 0.012 22) -> #0C0606
+      border:   oklch(0.30 0.035 22) -> #3E2726
+      glow:     oklch(0.62 0.22  25) -> #EE343B
+      drop_top: oklch(0.70 0.21  26) -> #FF5A54
+      drop_mid: oklch(0.59 0.23  24) -> #E61730
+      drop_bot: oklch(0.45 0.19  20) -> #A50024
+      white:    oklch(0.99 0.00   0) -> #FCFCFC
+  -->
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1312"/>
+      <stop offset="100%" stop-color="#0C0606"/>
+    </linearGradient>
+    <radialGradient id="ambient-glow" cx="50%" cy="56%" r="44%">
+      <stop offset="0%" stop-color="#EE343B" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#EE343B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#EE343B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="drop-grad" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#FF5A54"/>
+      <stop offset="55%" stop-color="#E61730"/>
+      <stop offset="100%" stop-color="#A50024"/>
+    </linearGradient>
+    <linearGradient id="drop-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded dark badge (works cleanly on both GitHub light & dark themes) -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg-grad)" stroke="#3E2726" stroke-width="3"/>
+
+  <!-- Soft radial red ambient glow -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#ambient-glow)"/>
+
+  <!-- Stylized geometric red droplet -->
+  <g filter="url(#soft-shadow)">
+    <path
+      d="M128 38 C128 38 64 114 64 156 C64 191.35 92.65 220 128 220 C163.35 220 192 191.35 192 156 C192 114 128 38 128 38 Z"
+      fill="url(#drop-grad)"
+    />
+    <!-- Smooth left-edge specular sheen -->
+    <path
+      d="M116 74 C98 100 78 130 77 156 C76 172 82 186 92 196 C84 183 82 169 84 154 C88 127 104 97 119 76 C121 73 118 71 116 74 Z"
+      fill="url(#drop-highlight)"
+    />
+  </g>
+
+  <!-- Clean white API curly braces { } + center dot -->
+  <g fill="none" stroke="#FCFCFC" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 124 C99 124 96 129 96 136 L96 146 C96 152 92 156 86 156 C92 156 96 160 96 166 L96 176 C96 183 99 188 108 188"/>
+    <path d="M148 124 C157 124 160 129 160 136 L160 146 C160 152 164 156 170 156 C164 156 160 160 160 166 L160 176 C160 183 157 188 148 188"/>
+  </g>
+  <circle cx="128" cy="156" r="7.5" fill="#FCFCFC"/>
+</svg>
