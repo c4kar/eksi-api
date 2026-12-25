@@ -2,44 +2,48 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Unofficial](https://img.shields.io/badge/status-unofficial-orange.svg)](#disclaimer--legal-notice)
+[![Unofficial](https://img.shields.io/badge/status-unofficial-orange.svg)](#sorumluluk-reddi-ve-yasal-uyarı)
 
-A lightweight, typed, **unofficial** Python client for reading public data from [eksisozluk.com](https://eksisozluk.com) — covering gündem, DEBE, topic entries with pagination and filtering, search, user profiles, channels, and optional authenticated actions.
+**Türkçe** | [English](README_EN.md)
 
 ---
 
-## Disclaimer & Legal Notice
+[ekşi sözlük](https://eksisozluk.com) üzerindeki herkese açık verileri okumak için hafif, tiplenmiş ve **gayriresmî** bir Piton istemcisi. Gündem, DEBE, sayfalandırılmış ve filtrelenebilir başlık entry'leri, arama, yazar profilleri, kanallar ve isteğe bağlı oturum açma/oy verme işlemlerini destekler.
+
+---
+
+## Sorumluluk Reddi ve Yasal Uyarı
 
 > [!WARNING]
-> **Unofficial Project — Not Affiliated with Ekşi Teknoloji**
+> **Resmî Olmayan Proje — Ekşi Teknoloji ile Bağlantısı Yoktur**
 >
-> This project is an independent, unofficial client and is **not** affiliated with, endorsed by, or sponsored by **Ekşi Teknoloji ve Bilişim A.Ş.** All trademarks (`ekşi`, `ekşi sözlük`, `ekşi şeyler`, `sour times`) belong to their respective owners.
+> Bu proje bağımsız ve resmî olmayan bir istemcidir; **Ekşi Teknoloji ve Bilişim A.Ş.** ile hiçbir bağlantısı, ortaklığı veya onayı bulunmamaktadır. `ekşi`, `ekşi sözlük`, `ekşi şeyler` ve `sour times` markaları tescilli olup tüm hakları sahiplerine aittir.
 
-Before using this library, please note:
+Bu kütüphaneyi kullanmadan önce aşağıdaki hususları dikkate alın:
 
-1. **Personal & Educational Use Only:** Under Ekşi Sözlük's [Terms of Use (Kullanım Koşulları)](https://eksisozluk.com/entry/19784395), site content is for personal, non-commercial use only unless you have written permission from Ekşi Teknoloji.
-2. **Respect `robots.txt` & AI Restrictions:** Ekşi Sözlük's [`robots.txt`](https://eksisozluk.com/robots.txt) explicitly sets `Content-Signal: ai-train=no, search=yes, ai-input=no`. **Do not** use this client to build AI training datasets, RAG corpora, or commercial data products.
-3. **Copyright & Privacy:** User entries and compilation rights are protected under Turkish copyright law (**FSEK**), and user profile data may be subject to **KVKK** (Personal Data Protection Law). Do not bulk-mirror, redistribute, or republish full topics or entries.
-4. **Rate Limiting:** Be respectful of the site's infrastructure. Use `request_delay` and `delay` parameters to avoid sending high-volume traffic.
-5. **Scope of MIT License:** The [MIT License](LICENSE) applies **solely to the source code in this repository** — not to any content, data, or trademarks belonging to Ekşi Sözlük or its authors. You are solely responsible for how you use this tool.
-
----
-
-## Features
-
-- **Feeds:** Gündem (trending), DEBE (yesterday's top entries), Popular, Tarihte Bugün, Başıboşlar
-- **Topics & Entries:** Paginated entries, chronological & `popular` sorting, date (`day`) and author (`nick`) filters, single entry lookup, and a polite page-by-page iterator
-- **Search & Autocomplete:** Advanced search (keywords, author, date range), quick search, and title autocomplete *(login required)*
-- **Users:** Author profiles (rank, stats, bio, registration date, badges) and user entry feeds
-- **Channels:** List all channels and fetch topics by channel slug
-- **Typed Models:** Clean Python `dataclass` models (`Topic`, `Entry`, `UserProfile`)
-- **Built-in Throttling:** Optional per-request delay (`request_delay`) and polite default pagination delay (`delay=1.0`)
+1. **Yalnızca Kişisel ve Eğitim Amaçlı Kullanım:** Ekşi Sözlük [Kullanım Koşulları](https://eksisozluk.com/entry/19784395) uyarınca site içeriği ve hizmetleri yalnızca şahsi kullanım içindir; Ekşi Teknoloji'den yazılı izin alınmadan ticari amaçla kullanılamaz.
+2. **`robots.txt` ve Yapay Zekâ Kısıtlamalarına Saygı:** Ekşi Sözlük'ün [`robots.txt`](https://eksisozluk.com/robots.txt) dosyasında `Content-Signal: ai-train=no, search=yes, ai-input=no` kuralı açıkça tanımlıdır. Bu istemciyi yapay zekâ eğitim veri seti, RAG arşivi veya ticari veri ürünü oluşturmak için **kullanmayın**.
+3. **Telif Hakları ve Kişisel Veriler:** Entry'ler ve derleme eser hakları **5846 sayılı Fikir ve Sanat Eserleri Kanunu (FSEK)** kapsamında, yazar profil verileri ise **6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)** kapsamında korunmaktadır. Başlıkların veya entry'lerin tamamını kopyalamayın, aynalamayın veya yeniden yayınlamayın.
+4. **İstek Sıklığı (Rate Limiting):** Site altyapısına gereksiz yük bindirmemek için `request_delay` ve `delay` parametrelerini kullanın.
+5. **MIT Lisansının Kapsamı:** [MIT Lisansı](LICENSE) **yalnızca bu depodaki kaynak kod için geçerlidir**; Ekşi Sözlük'e veya yazarlarına ait içerik, veri ya da markaları kapsamaz. Bu aracın kullanımından doğabilecek tüm sorumluluk kullanıcıya aittir.
 
 ---
 
-## Installation
+## Özellikler
 
-### Using `uv`
+- **Akışlar:** Gündem, DEBE (dünün en beğenilen entry'leri), Popüler, Tarihte Bugün, Başıboşlar
+- **Başlıklar ve Entry'ler:** Sayfalandırılmış entry listesi, kronolojik ve `popular` sıralama, tarih (`day`) ve yazar (`nick`) filtreleme, tekil entry getirme ve bekleme süreli sayfa gezici (`iter_topic_entries`)
+- **Arama ve Otomatik Tamamlama:** Gelişmiş arama (anahtar kelime, yazar, tarih aralığı), hızlı arama ve başlık otomatik tamamlama *(oturum açma gerektirir)*
+- **Yazarlar:** Yazar profili (rütbe, istatistikler, biyografi, kayıt tarihi, rozetler) ve yazarın entry'leri
+- **Kanallar:** Tüm kanalları listeleme ve kanal bazlı başlık getirme
+- **Tiplenmiş Veri Modelleri:** Temiz Python `dataclass` modelleri (`Topic`, `Entry`, `UserProfile`)
+- **Dahili Hız Sınırlama:** İsteğe bağlı istek arası bekleme (`request_delay`) ve sayfalandırmada varsayılan `1.0` saniye bekleme (`delay=1.0`)
+
+---
+
+## Kurulum
+
+### `uv` ile
 
 ```bash
 git clone https://github.com/c4kar/eksi-api.git
@@ -47,7 +51,7 @@ cd eksi-api
 uv sync
 ```
 
-### Using `pip`
+### `pip` ile
 
 ```bash
 git clone https://github.com/c4kar/eksi-api.git
@@ -55,7 +59,7 @@ cd eksi-api
 pip install .
 ```
 
-Or install directly from GitHub:
+Veya doğrudan GitHub üzerinden kurun:
 
 ```bash
 pip install "git+https://github.com/c4kar/eksi-api.git"
@@ -63,49 +67,49 @@ pip install "git+https://github.com/c4kar/eksi-api.git"
 
 ---
 
-## Quick Start
+## Hızlı Başlangıç
 
-All **read-only endpoints work without credentials**.
+Tüm **salt okunur (read-only) uç noktalar kullanıcı girişi olmadan çalışır**.
 
 ```python
 from eksi_api import EksiSozlukClient
 
-# Optional request_delay (in seconds) keeps traffic polite
+# İstekler arasında bekleme süresi (saniye) vererek siteye nazik davranın
 client = EksiSozlukClient(request_delay=0.5)
 
-# 1. Trending topics (Gündem)
+# 1. Gündem başlıkları
 gundem = client.get_gundem(page=1)
 for topic in gundem["topics"][:5]:
     print(f"[{topic.entry_count}] {topic.title} ({topic.slug})")
 
-# 2. Yesterday's best entries (DEBE)
+# 2. Dünün en beğenilen entry'leri (DEBE)
 for item in client.get_debe()[:5]:
     print(f"{item.title} -> {item.slug}")
 
-# 3. Topic entries (paginated, filterable)
+# 3. Başlık entry'leri (sayfalandırılmış ve filtrelenebilir)
 page = client.get_topic_entries("istanbul--32102", page=1)
 for entry in page["entries"][:3]:
     print(f"#{entry.entry_id} @{entry.author} ({entry.date}): {entry.content[:100]}")
 
-# Iterate across multiple pages with a polite 1s delay between pages
+# Birden fazla sayfayı varsayılan 1 saniye bekleme ile gezme
 for entry in client.iter_topic_entries("istanbul--32102", max_pages=3, delay=1.0):
     print(entry.entry_id, entry.author)
 
-# 4. Search
+# 4. Arama
 results = client.search("python", date_from="2024-01-01", date_to="2024-12-31")
 for topic in results["topics"][:5]:
     print(topic.title)
 
-# 5. User profile
+# 5. Yazar profili
 profile = client.get_user_profile("ssg")
-print(f"@{profile.nick} | {profile.rank} | {profile.entry_count} entries")
+print(f"@{profile.nick} | {profile.rank} | {profile.entry_count} entry")
 
-# 6. Channels
+# 6. Kanallar
 channels = client.get_channels()
 spor = client.get_channel_topics("spor", page=1)
 ```
 
-Run the built-in demo:
+Dahili demoyu çalıştırmak için:
 
 ```bash
 uv run python -m eksi_api
@@ -113,18 +117,18 @@ uv run python -m eksi_api
 
 ---
 
-## Authentication (Optional)
+## Kimlik Doğrulama (İsteğe Bağlı)
 
-Login is only needed for **voting** and **title autocomplete**. Copy `.env.example` to `.env`:
+Oturum açma yalnızca **oy verme** ve **başlık otomatik tamamlama** işlemleri için gereklidir. `.env.example` dosyasını `.env` olarak kopyalayın:
 
 ```bash
 cp .env.example .env
 ```
 
 ```env
-EKSI_USERNAME=your_email_or_username
-EKSI_PASSWORD=your_password
-EKSI_IQ_COOKIE=  # optional
+EKSI_USERNAME=eposta_veya_kullanici_adiniz
+EKSI_PASSWORD=sifreniz
+EKSI_IQ_COOKIE=  # isteğe bağlı
 ```
 
 ```python
@@ -135,79 +139,81 @@ if client.login():
     client.remove_vote_entry(entry_id=6881)
 ```
 
-> Never commit `.env` or session cookies to version control.
+> `.env` dosyasını veya oturum çerezlerini asla sürüm kontrolüne (git) eklemeyin.
 
 ---
 
-## API Reference
+## API Referansı
 
-| Method | Endpoint | Auth | Description |
+| Metot | Uç Nokta | Oturum | Açıklama |
 | :--- | :--- | :---: | :--- |
-| `get_gundem(page=1)` | `GET /basliklar/gundem` | No | Trending topics with pagination |
-| `get_debe()` | `GET /debe` | No | Yesterday's most-liked entries |
-| `get_popular(page=1)` | `GET /basliklar/m/populer` | No | Popular topics |
-| `get_tarihte_bugun(page=1)` | `GET /basliklar/tarihte-bugun` | No | This day in history |
-| `get_basiboslar(page=1)` | `GET /basliklar/basiboslar` | No | Random / uncategorized topics |
-| `get_channels()` | `GET /kanallar` | No | All available channels |
-| `get_channel_topics(slug, page=1)` | `GET /basliklar/kanal/{slug}` | No | Topics in a channel |
-| `get_topic_entries(slug, page, sort, day, nick)` | `GET /{slug}` | No | Entries for a topic (`sort="popular"`, `day="YYYY-MM-DD"`) |
-| `iter_topic_entries(slug, ..., max_pages, delay=1.0)` | `GET /{slug}` | No | Generator across topic pages with polite delay |
-| `get_entry(entry_id)` | `GET /entry/{id}` | No | Single entry by ID |
-| `search(keywords, author, date_from, date_to, page)` | `GET /basliklar/ara` | No | Advanced topic search |
-| `quick_search(query)` | `GET /?q={query}` | No | Exact topic redirect or search list |
-| `get_user_profile(username)` | `GET /biri/{username}` | No | User profile metadata & stats |
-| `get_user_entries(username, page=1)` | `GET /biri/{username}/usertopic` | No | Entries written by a user |
-| `autocomplete_title(query)` | `GET /autocomplete/title` | Yes | Title autocomplete suggestions (`[]` if anonymous) |
-| `login(username, password)` | `POST /giris` | — | Cookie + CSRF (`__RequestVerificationToken`) login |
-| `vote_entry(entry_id, rate)` | `POST /entry/vote` | Yes | Upvote (`1`) or downvote (`-1`) an entry |
-| `remove_vote_entry(entry_id)` | `POST /entry/removevote` | Yes | Remove vote from an entry |
+| `get_gundem(page=1)` | `GET /basliklar/gundem` | Hayır | Sayfalandırılmış gündem başlıkları |
+| `get_debe()` | `GET /debe` | Hayır | Dünün en beğenilen entry'leri |
+| `get_popular(page=1)` | `GET /basliklar/m/populer` | Hayır | Popüler başlıklar |
+| `get_tarihte_bugun(page=1)` | `GET /basliklar/tarihte-bugun` | Hayır | Tarihte bugün başlıkları |
+| `get_basiboslar(page=1)` | `GET /basliklar/basiboslar` | Hayır | Rastgele / kategorisiz başlıklar |
+| `get_channels()` | `GET /kanallar` | Hayır | Tüm kanalları listeler |
+| `get_channel_topics(slug, page=1)` | `GET /basliklar/kanal/{slug}` | Hayır | Belirli bir kanaldaki başlıklar |
+| `get_topic_entries(slug, page, sort, day, nick)` | `GET /{slug}` | Hayır | Başlık entry'leri (`sort="popular"`, `day="YYYY-MM-DD"`) |
+| `iter_topic_entries(slug, ..., max_pages, delay=1.0)` | `GET /{slug}` | Hayır | Sayfalar arası bekleme süreli entry üreteci |
+| `get_entry(entry_id)` | `GET /entry/{id}` | Hayır | Kimlik (ID) ile tekil entry |
+| `search(keywords, author, date_from, date_to, page)` | `GET /basliklar/ara` | Hayır | Gelişmiş başlık araması |
+| `quick_search(query)` | `GET /?q={query}` | Hayır | Birebir eşleşmede başlığa, aksi halde aramaya yönlendirir |
+| `get_user_profile(username)` | `GET /biri/{username}` | Hayır | Yazar profil bilgileri ve istatistikleri |
+| `get_user_entries(username, page=1)` | `GET /biri/{username}/usertopic` | Hayır | Yazarın girdiği entry'ler |
+| `autocomplete_title(query)` | `GET /autocomplete/title` | Evet | Başlık önerileri (giriş yapılmadıysa `[]` döner) |
+| `login(username, password)` | `POST /giris` | — | Çerez + CSRF (`__RequestVerificationToken`) ile giriş |
+| `vote_entry(entry_id, rate)` | `POST /entry/vote` | Evet | Entry oylama (`1`: şükela, `-1`: kötü) |
+| `remove_vote_entry(entry_id)` | `POST /entry/removevote` | Evet | Verilen oyu geri alma |
 
 ---
 
-## Data Models
+## Veri Modelleri
 
 ### `Topic`
-| Field | Type | Description |
+| Alan | Tip | Açıklama |
 | :--- | :--- | :--- |
-| `slug` | `str` | URL slug (e.g. `"istanbul--32102"`) |
-| `title` | `str` | Display title |
-| `entry_count` | `int` | Entry count shown in list |
-| `topic_id` | `int \| None` | Numeric topic ID parsed from slug |
+| `slug` | `str` | URL slug'ı (örn. `"istanbul--32102"`) |
+| `title` | `str` | Başlık metni |
+| `entry_count` | `int` | Listede görünen entry sayısı |
+| `topic_id` | `int \| None` | Slug içinden çıkarılan sayısal başlık kimliği |
 
 ### `Entry`
-| Field | Type | Description |
+| Alan | Tip | Açıklama |
 | :--- | :--- | :--- |
-| `entry_id` | `int` | Unique entry ID |
-| `author` | `str` | Author username |
-| `author_id` | `int` | Author numeric ID |
-| `content` | `str` | Entry text |
-| `date` | `str` | Creation/edit timestamp string |
-| `favorite_count` | `int` | Favorite count |
-| `like_count` | `int` | Like count |
-| `permalink` | `str` | Relative URL (`/entry/{id}`) |
+| `entry_id` | `int` | Benzersiz entry kimliği |
+| `author` | `str` | Yazar kullanıcı adı (nick) |
+| `author_id` | `int` | Yazar sayısal kimliği |
+| `content` | `str` | Entry metni |
+| `date` | `str` | Oluşturulma / düzenlenme tarihi |
+| `favorite_count` | `int` | Favori sayısı |
+| `like_count` | `int` | Beğeni sayısı |
+| `permalink` | `str` | Göreli bağlantı (`/entry/{id}`) |
 
 ### `UserProfile`
-| Field | Type | Description |
+| Alan | Tip | Açıklama |
 | :--- | :--- | :--- |
-| `nick` | `str` | Username |
-| `rank` | `str` | Rank label |
-| `entry_count` | `int` | Total entries |
-| `follower_count` | `int` | Followers |
-| `following_count` | `int` | Following |
-| `biography` | `str` | Profile bio |
-| `registration_date` | `str` | Registration month/year |
-| `badges` | `list[str]` | Profile badge titles |
+| `nick` | `str` | Yazar kullanıcı adı |
+| `rank` | `str` | Rütbe bilgisi |
+| `entry_count` | `int` | Toplam entry sayısı |
+| `follower_count` | `int` | Takipçi sayısı |
+| `following_count` | `int` | Takip edilen sayısı |
+| `biography` | `str` | Profil biyografisi |
+| `registration_date` | `str` | Kayıt tarihi |
+| `badges` | `list[str]` | Profil rozetleri |
 
 ---
 
-## Caveats
+## Bilinen Kısıtlamalar
 
-- **HTML-based parsing:** Because `eksisozluk.com` does not provide a public API, this client parses server-rendered HTML and XHR partials. Markup changes on the site may break selectors.
-- **Cloudflare protection:** Aggressive request rates may trigger Cloudflare challenges or IP blocks. Always configure a reasonable `request_delay`.
-- **Popular sort (`sort="popular"`):** Returns today's top entries only (no multi-page pagination).
+- **HTML ayrıştırma (parsing):** `eksisozluk.com` halka açık resmî bir API sunmadığından bu istemci sunucu tarafından üretilen HTML ve XHR parçalarını ayrıştırır. Sitedeki HTML değişiklikleri seçicileri etkileyebilir.
+- **Cloudflare koruması:** Yüksek sıklıkta istek göndermek Cloudflare doğrulamasına veya IP engeline yol açabilir. Daima makul bir `request_delay` değeri kullanın.
+- **Popüler sıralama (`sort="popular"`):** Yalnızca günün öne çıkan entry'lerini döndürür (çoklu sayfa desteği yoktur).
 
 ---
 
-## License
+## Lisans
 
-Released under the [MIT License](LICENSE). See the [Disclaimer & Legal Notice](#disclaimer--legal-notice) above regarding third-party content and trademarks.
+Bu projenin kaynak kodu [MIT Lisansı](LICENSE) altında yayınlanmıştır. Üçüncü taraf içerik ve markalar için yukarıdaki [Sorumluluk Reddi ve Yasal Uyarı](#sorumluluk-reddi-ve-yasal-uyarı) bölümüne bakın.
+
+Sevgilerimle 💚
